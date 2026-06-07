@@ -14,7 +14,7 @@ const OverViewCard = () => {
     unitType,
   } = useContext(GlobalContext);
   const Icon = weatherCode[selectedWeatherCode];
-
+  console.log("overview card", weatherData);
   return (
     <>
       {isLoading || !weatherData ? (
@@ -40,11 +40,12 @@ const OverViewCard = () => {
             <h1 className="text-7xl font-semibold font-secondary lg:text-6xl/relaxed xl:text-7xl/relaxed">
               <i>
                 {weatherData !== null &&
-                  convertValueByUnit(
-                    weatherData.daily.temperature_2m_max[selectedDayIndex],
+                  convertValueByUnit({
+                    value:
+                      weatherData.daily.temperature_2m_max[selectedDayIndex],
                     unitType,
-                    "temp",
-                  )}
+                    type: "temp",
+                  })}
               </i>
             </h1>
           </div>

@@ -5,10 +5,14 @@ import { weatherCode } from "@/Constant/weatherCode";
 import { groupDailyByDate } from "@/utils/groupDailyByDate";
 import LoadingDailyForecast from "./LoadingDailyForecast";
 import { convertValueByUnit } from "@/utils/convertValueByUnit";
+type GroupedDaily = {
+  date: string;
+  code: number;
+};
 const DailyForecastCard = () => {
   const { weatherData, isLoading, unitType } = useContext(GlobalContext);
 
-  let groupedDaily = null;
+  let groupedDaily: GroupedDaily[] | null = null;
   if (weatherData !== null) {
     let data = groupDailyByDate(weatherData);
     groupedDaily = data;
@@ -36,20 +40,20 @@ const DailyForecastCard = () => {
                 <div className="flex justify-between w-full">
                   <div>
                     <p className="text-base lg:text-xs font-semibold">
-                      {convertValueByUnit(
-                        weatherData.daily.temperature_2m_max[index],
+                      {convertValueByUnit({
+                        value: weatherData.daily.temperature_2m_max[index],
                         unitType,
-                        "temp",
-                      )}
+                        type: "temp",
+                      })}
                     </p>
                   </div>
                   <div>
                     <p className="text-base lg:text-xs font-semibold">
-                      {convertValueByUnit(
-                        weatherData.daily.temperature_2m_min[index],
+                      {convertValueByUnit({
+                        value: weatherData.daily.temperature_2m_min[index],
                         unitType,
-                        "temp",
-                      )}
+                        type: "temp",
+                      })}
                     </p>
                   </div>
                 </div>

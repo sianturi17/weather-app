@@ -1,4 +1,28 @@
-export const groupHourlyByDate = (hourly) => {
+type Hourly = {
+  time: string[];
+  temperature_2m: number[];
+  weathercode: number[];
+  apparent_temperature: number[];
+  precipitation: number[];
+  relativehumidity_2m: number[];
+  windspeed_10m: number[];
+};
+
+export type HourlyItem = {
+  time: string;
+  temp: number;
+  feels: number;
+  humidity: number;
+  wind: number;
+  precip: number;
+  code: number;
+};
+
+type HourlyGrouped = {
+  [date: string]: HourlyItem[];
+};
+
+export const groupHourlyByDate = (hourly: Hourly): HourlyGrouped => {
   const {
     time,
     temperature_2m,
@@ -9,12 +33,11 @@ export const groupHourlyByDate = (hourly) => {
     windspeed_10m,
   } = hourly;
 
-  const grouped = {};
+  const grouped: HourlyGrouped = {};
 
   time.forEach((timestamp, index) => {
     const date = timestamp.split("T")[0]; // "2026-01-09"
     const hour = timestamp.split("T")[1].slice(0, 5); // "00:00"
-
     // create key in object groupred if !grouped
     if (!grouped[date]) {
       grouped[date] = [];

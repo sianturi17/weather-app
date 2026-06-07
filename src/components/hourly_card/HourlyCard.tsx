@@ -8,6 +8,7 @@ import { formatToAmPm } from "@/utils/formatToAmPm";
 import { weatherCode } from "@/Constant/weatherCode";
 import HourlyLoading from "./HourlyLoading";
 import { convertValueByUnit } from "@/utils/convertValueByUnit";
+import type { HourlyItem } from "@/utils/groupHourlyByDate";
 const HourlyCard = () => {
   const {
     selectedDayIndex,
@@ -18,7 +19,7 @@ const HourlyCard = () => {
     unitType,
   } = useContext(GlobalContext);
 
-  let hourlyOfSelectedDay = null;
+  let hourlyOfSelectedDay: HourlyItem[] | null = null;
   if (weatherData !== null) {
     let hourlyGroup = groupHourlyByDate(weatherData.hourly);
     hourlyOfSelectedDay = hourlyGroup[selectedDayDate];
@@ -60,7 +61,11 @@ const HourlyCard = () => {
                   </p>
                 </div>
                 <p className="text-xl lg:text-base">
-                  {convertValueByUnit(data.temp, unitType, "temp")}
+                  {convertValueByUnit({
+                    value: data.temp,
+                    unitType,
+                    type: "temp",
+                  })}
                 </p>
               </div>
             );

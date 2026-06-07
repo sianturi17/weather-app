@@ -10,7 +10,9 @@ const UnitsCard = () => {
         <button
           className="text-sm cursor-pointer text-start px-3 focus:border focus:py-2 rounded-lg"
           onClick={() =>
-            setUnitType((prev) => (prev === "metric" ? "imperial" : "metric"))
+            setUnitType((prev: string) =>
+              prev === "metric" ? "imperial" : "metric",
+            )
           }
         >
           {unitType === "metric" ? " Switch to imperial" : " Switch to metric"}

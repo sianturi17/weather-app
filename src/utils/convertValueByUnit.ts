@@ -1,4 +1,15 @@
-export const convertValueByUnit = (value, unitType, type) => {
+type ConvertValueByUnit = {
+  value: number;
+  unitType: "metric" | "imperial";
+  type: "temp" | "wind" | "rain" | "humidity";
+};
+export const convertValueByUnit = ({
+  value,
+  unitType,
+  type,
+}: ConvertValueByUnit) => {
+  if (type === "humidity") return `${Math.round(value)}%`;
+
   if (unitType === "metric") {
     if (type === "temp") return `${Math.round(value)}°C`;
     if (type === "wind") return `${Math.round(value)} km/h`;

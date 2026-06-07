@@ -1,6 +1,6 @@
 "use client";
 import { useContext } from "react";
-import { GlobalContext } from "@/app/context/GlobalContextProvider";
+import { GlobalContext } from "../../app/context/GlobalContextProvider";
 import ErrorIcon from "../icons/ErrorIcon";
 import RetryIcon from "../icons/RetryIcon";
 const ErrorState = ({ onRetry }) => {

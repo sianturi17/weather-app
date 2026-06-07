@@ -3,6 +3,7 @@ import SearchSuggestion from "../search_suggestion/SearchSuggestion";
 import SearchProgress from "../search_inprogress/SearchProgress";
 import { useContext } from "react";
 import { GlobalContext } from "@/app/context/GlobalContextProvider";
+import type { ResultSuggestion } from "@/app/context/GlobalContextProvider";
 const Search = () => {
   const {
     search,
@@ -10,7 +11,7 @@ const Search = () => {
     isSearchProggress,
     setIsSearchProggress,
     setIsErrorFetch,
-    setResultSearch,
+    setResultSuggestion,
   } = useContext(GlobalContext);
 
   const handleSearch = async () => {
@@ -22,19 +23,21 @@ const Search = () => {
     setIsSearchProggress(true);
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_GEOCODING_API}?name=${cleaned}&count=5`
+        `${process.env.NEXT_PUBLIC_GEOCODING_API}?name=${cleaned}&count=5`,
       );
       if (!res.ok) {
         setIsErrorFetch("Something went wrong");
         return;
       }
-      const data = await res.json();
+      const data: { results: ResultSuggestion[] } = await res.json();
+      console.log("data", data);
       if (!data.results || data.results.length === 0) {
         setIsErrorFetch("City not found");
         return;
       }
-      setResultSearch(data.results);
+      setResultSuggestion(data.results);
     } catch (error) {
+      setIsErrorFetch("Something went wrong");
     } finally {
       setIsSearchProggress(false);
     }

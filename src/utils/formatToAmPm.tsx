@@ -1,5 +1,4 @@
-// utils/formatTime.js
-export const formatToAmPm = (timeString) => {
+export const formatToAmPm = (timeString: string) => {
   if (!timeString) return "";
 
   // destruc dan ambil array pertama,hasil split adalah menjadi array[] contoh ["14","00"]

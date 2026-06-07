@@ -1,12 +1,12 @@
 "use client";
-import Search from "@/components/search/Search";
-import OverViewCard from "@/components/overview_card/OverViewCard";
-import HourlyCard from "@/components/hourly_card/HourlyCard";
+import Search from "../components/search/Search";
+import OverViewCard from "../components/overview_card/OverViewCard";
+import HourlyCard from "../components/hourly_card/HourlyCard";
 import Hero from "@/components/hero/Hero";
 import WeatherInfoCard from "@/components/weather_info_card/WeatherInfoCard";
 import DailyForecastCard from "@/components/daily_forecast_card/DailyForecastCard";
 import { useContext } from "react";
-import { GlobalContext } from "@/app/context/GlobalContextProvider";
+import { GlobalContext } from "../app/context/GlobalContextProvider";
 import ErrorState from "./error/ErrorState";
 const WeatherClientWrapper = () => {
   const { isErrorFetch, retryFetch } = useContext(GlobalContext);

@@ -1,4 +1,4 @@
-import WeatherClientWrapper from "@/components/WeatherClientPage";
+import WeatherClientWrapper from "../../components/WeatherClientPage";
 const Page = () => {
   return <WeatherClientWrapper />;
 };

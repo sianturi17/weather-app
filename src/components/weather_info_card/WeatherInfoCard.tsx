@@ -2,11 +2,12 @@ import { useContext } from "react";
 import { GlobalContext } from "@/app/context/GlobalContextProvider";
 import { groupHourlyByDate } from "@/utils/groupHourlyByDate";
 import { convertValueByUnit } from "@/utils/convertValueByUnit";
+import type { HourlyItem } from "@/utils/groupHourlyByDate";
 const WeatherInfoCard = () => {
   const { weatherData, selectedDayDate, isLoading, unitType } =
     useContext(GlobalContext);
 
-  let dataInfo = null;
+  let dataInfo: HourlyItem[] | null = null;
   if (weatherData !== null) {
     let data = groupHourlyByDate(weatherData.hourly);
     dataInfo = data[selectedDayDate];
@@ -21,7 +22,7 @@ const WeatherInfoCard = () => {
           {isLoading || !dataInfo ? (
             <span className="font-bold">-</span>
           ) : (
-            `${convertValueByUnit(dataInfo[0].feels, unitType, "temp")}`
+            `${convertValueByUnit({ value: dataInfo[0].feels, unitType, type: "temp" })}`
           )}
         </p>
       </div>
@@ -33,7 +34,11 @@ const WeatherInfoCard = () => {
           {isLoading || !dataInfo ? (
             <span className="font-bold">-</span>
           ) : (
-            `${Math.round(dataInfo[0].humidity)}%`
+            convertValueByUnit({
+              value: dataInfo[0].humidity,
+              unitType,
+              type: "humidity",
+            })
           )}
         </p>
       </div>
@@ -43,7 +48,7 @@ const WeatherInfoCard = () => {
           {isLoading || !dataInfo ? (
             <span className="font-bold">-</span>
           ) : (
-            `${convertValueByUnit(dataInfo[0].wind, unitType, "wind")}`
+            `${convertValueByUnit({ value: dataInfo[0].wind, unitType, type: "wind" })}`
           )}
         </p>
       </div>
@@ -55,7 +60,7 @@ const WeatherInfoCard = () => {
           {isLoading || !dataInfo ? (
             <span className="font-bold">-</span>
           ) : (
-            `${convertValueByUnit(dataInfo[0].precip, unitType, "rain")}`
+            `${convertValueByUnit({ value: dataInfo[0].precip, unitType, type: "rain" })}`
           )}
         </p>
       </div>
